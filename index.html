@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mondrian Art Project</title>
+  <style>
+    /* 
+    =============================
+    MONDRIAN ART PROJECT - CSS
+    =============================
+    
+    This implementation recreates Piet Mondrian's style using CSS Grid.
+    Key design principles:
+    - Use of primary colors (red, blue, yellow) + black and white
+    - Geometric composition with clean lines
+    - Precise dimensions as specified in the reference image
+    
+    Color Palette:
+    - Line/Gap: #000 (black)
+    - White: #F0F1EC (off-white for better contrast)
+    - Red: #E72F24 (vibrant red)
+    - Black: #232629 (deep charcoal black)
+    - Blue: #004592 (rich navy blue)
+    - Yellow: #F9D01E (warm golden yellow)
+    */
+
+    /* Reset and base styles */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f5f5f5;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+    }
+
+    /* Main container - the canvas */
+    .mondrian-canvas {
+      width: 748px;
+      height: 748px;
+      display: grid;
+      background-color: #000; /* Black background for grid lines */
+      /* Define grid structure based on dimensions.png */
+      grid-template-columns: 320px 198px 153px 50px;
+      grid-template-rows: 414px 130px 155px 22px;
+      gap: 9px; /* 9px gap between cells */
+      border: 2px solid #333;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Base cell styling */
+    .cell {
+      background-color: #F0F1EC; /* Default white/off-white */
+      transition: all 0.3s ease;
+    }
+
+    /* Hover effect for learning purposes */
+    .cell:hover {
+      transform: scale(0.98);
+      opacity: 0.95;
+    }
+
+    /* Specific color classes */
+    .red {
+      background-color: #E72F24;
+    }
+
+    .blue {
+      background-color: #004592;
+      /* Special case: add bottom border as specified */
+      border-bottom: 10px solid #000;
+    }
+
+    .yellow {
+      background-color: #F9D01E;
+    }
+
+    .black {
+      background-color: #232629;
+    }
+
+    /* Spanning cells - using grid-area for precise positioning */
+    .span-3-columns {
+      grid-column: span 3;
+    }
+
+    .span-2-rows {
+      grid-row: span 2;
+    }
+
+    .span-2-rows-right {
+      grid-row: span 2;
+      grid-column: 2 / 4;
+    }
+
+    /* For educational purposes: show grid lines clearly */
+    .mondrian-canvas::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+    }
+
+    /* Optional: Add a title for context */
+    .art-title {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-weight: bold;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Responsive design for smaller screens */
+    @media (max-width: 800px) {
+      .mondrian-canvas {
+        width: 95vw;
+        height: 95vw;
+        max-width: 600px;
+        max-height: 600px;
+        /* Scale down the grid while maintaining proportions */
+        grid-template-columns: repeat(4, 1fr);
+        grid-template-rows: repeat(4, 1fr);
+        gap: 5px;
+      }
+      
+      .cell {
+        background-size: cover;
+      }
+    }
+
+    /* For accessibility: focus states */
+    .cell:focus {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+    }
+
+    /* Animation for educational purposes */
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .animated-cell {
+      animation: pulse 2s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- Title for context -->
+  <div class="art-title">Mondrian-Inspired Composition</div>
+
+  <!-- Main artwork container -->
+  <div class="mondrian-canvas">
+    <!-- Row 1 -->
+    <div class="cell red"></div> <!-- Red cell (320x414) -->
+    <div class="cell span-3-columns"></div> <!-- White cell spanning 3 columns -->
+
+    <!-- Row 2 -->
+    <div class="cell span-2-rows"></div> <!-- White cell spanning 2 rows -->
+    <div class="cell span-2-rows-right"></div> <!-- White cell spanning 2 rows, columns 2-3 -->
+    <div class="cell blue"></div> <!-- Blue cell with bottom border -->
+
+    <!-- Row 3 -->
+    <div class="cell"></div> <!-- White cell -->
+    <div class="cell yellow"></div> <!-- Yellow cell -->
+    <div class="cell black"></div> <!-- Black cell -->
+
+    <!-- Row 4 -->
+    <!-- The remaining cells are automatically filled by the grid structure -->
+  </div>
+
+  <!-- Educational notes -->
+  <div style="position: fixed; bottom: 10px; right: 10px; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; font-size: 12px;">
+    <strong>Design Notes:</strong><br>
+    • Grid dimensions: 748×748px<br>
+    • Gap between cells: 9px<br>
+    • Blue cell has 10px black bottom border<br>
+    • Uses CSS Grid with explicit row/column sizing
+  </div>
+
+  <script>
+    // Interactive features for learning purposes
+    document.addEventListener('DOMContentLoaded', function() {
+      // Add click events to cells for educational purposes
+      const cells = document.querySelectorAll('.cell');
+      
+      cells.forEach((cell, index) => {
+        cell.addEventListener('click', function() {
+          // Toggle animation on click
+          this.classList.toggle('animated-cell');
+          
+          // Show cell information
+          console.log(`Cell ${index + 1}:`, {
+            className: this.className,
+            position: this.style.gridArea || 'auto',
+            backgroundColor: window.getComputedStyle(this).backgroundColor
+          });
+        });
+      });
+
+      // Add keyboard navigation for accessibility
+      cells.forEach((cell, index) => {
+        cell.tabIndex = 0; // Make focusable
+        cell.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            this.click();
+          }
+        });
+      });
+
+      // Optional: Add a reset button
+      const resetButton = document.createElement('button');
+      resetButton.textContent = 'Reset Animations';
+      resetButton.style.position = 'fixed';
+      resetButton.style.top = '10px';
+      resetButton.style.left = '10px';
+      resetButton.style.padding = '8px 16px';
+      resetButton.style.background = '#4a4a4a';
+      resetButton.style.color = 'white';
+      resetButton.style.border = 'none';
+      resetButton.style.borderRadius = '4px';
+      resetButton.style.cursor = 'pointer';
+      resetButton.addEventListener('click', function() {
+        cells.forEach(cell => cell.classList.remove('animated-cell'));
+      });
+      document.body.appendChild(resetButton);
+    });
+  </script>
+</body>
+</html>
+
